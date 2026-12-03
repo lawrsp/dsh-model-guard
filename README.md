@@ -55,6 +55,10 @@ The Settings page lists the Host's model catalog. A manually entered key may be:
 - `provider/*` — every model from one provider;
 - `*` — every model.
 
+## Screenshots
+
+![The Model guard settings page with directory rules and their allowed models](assets/settings.png)
+
 ## Storage and limitations
 
 Rules are the plugin entry's volatile `rules` configuration. The config editor
