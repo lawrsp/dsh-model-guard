@@ -45,6 +45,8 @@ dsh plugin --profile web add github:lawrsp/dsh-model-guard
 
 ![模型守卫设置页中的目录规则及允许模型](assets/settings.png)
 
+![快捷规则编辑器中的模型目录和已选模型](assets/rule-dialog.png)
+
 ## 存储与限制
 
 规则保存在插件条目的 volatile `rules` 配置中。配置编辑器会将其持久化到当前 DSH profile，因此连接到该 profile 的所有浏览器读写同一份白名单，刷新和重启后仍然保留。不同 profile 各自独立。

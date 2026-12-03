@@ -60,6 +60,8 @@ The Settings page lists the Host's model catalog. A manually entered key may be:
 
 ![The Model guard settings page with directory rules and their allowed models](assets/settings.png)
 
+![The quick rule editor showing the model catalog and selected models](assets/rule-dialog.png)
+
 ## Storage and limitations
 
 Rules are the plugin entry's volatile `rules` configuration. The config editor
