@@ -393,7 +393,9 @@ window.__ModuleLoader__.load({
         .dsh-mg-badge-text { display: none; }
         .dsh-mg-badge { width: 24px; padding: 0; justify-content: center; }
       }
-      [data-composer-card][data-dsh-model-guard="blocked"] button:last-child {
+      /* Only the primary action in the trailing row; nested model/permission
+         buttons are last children of their own wrappers and must stay unchanged. */
+      [data-composer-card][data-dsh-model-guard="blocked"] > div:last-child > div:last-child > button:last-child {
         background: var(--dsw-alias-state-error-primary, #d92d20) !important;
         color: var(--dsw-alias-label-on-color, #ffffff) !important;
         opacity: 1 !important;
