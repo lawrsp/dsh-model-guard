@@ -43,6 +43,8 @@ dsh plugin --profile web add github:lawrsp/dsh-model-guard
 
 ## 截图
 
+![输入框被锁定，模型选择器和发送按钮变红，并显示“模型受限”徽标](assets/composer-blocked.png)
+
 ![模型守卫设置页中的目录规则及允许模型](assets/settings.png)
 
 ![快捷规则编辑器中的模型目录和已选模型](assets/rule-dialog.png)

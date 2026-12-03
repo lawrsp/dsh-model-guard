@@ -58,6 +58,8 @@ The Settings page lists the Host's model catalog. A manually entered key may be:
 
 ## Screenshots
 
+![The composer locked with a red model selector, a red send button, and a Model restricted badge](assets/composer-blocked.png)
+
 ![The Model guard settings page with directory rules and their allowed models](assets/settings.png)
 
 ![The quick rule editor showing the model catalog and selected models](assets/rule-dialog.png)
