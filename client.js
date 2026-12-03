@@ -393,9 +393,15 @@ window.__ModuleLoader__.load({
         .dsh-mg-badge-text { display: none; }
         .dsh-mg-badge { width: 24px; padding: 0; justify-content: center; }
       }
-      /* Only the primary action in the trailing row; nested model/permission
-         buttons are last children of their own wrappers and must stay unchanged. */
-      [data-composer-card][data-dsh-model-guard="blocked"] > div:last-child > div:last-child > button:last-child {
+      /* The model seat is the last child of the standard-controls cluster. */
+      [data-composer-card][data-dsh-model-guard="blocked"] > div:last-child > div:last-child > div:first-child > div:last-child > button {
+        background: var(--dsw-alias-state-error-primary, #d92d20) !important;
+        color: var(--dsw-alias-label-on-color, #ffffff) !important;
+        cursor: not-allowed !important;
+      }
+      /* The primary action stays uncolored while a turn is running (it is Stop);
+         only the idle send button carries the send-specific marker. */
+      [data-composer-card][data-dsh-model-guard-send="blocked"] > div:last-child > div:last-child > button:last-child {
         background: var(--dsw-alias-state-error-primary, #d92d20) !important;
         color: var(--dsw-alias-label-on-color, #ffffff) !important;
         opacity: 1 !important;
@@ -736,9 +742,14 @@ window.__ModuleLoader__.load({
           const anchor = anchorRef.current
           const card = anchor === null ? null : anchor.closest('[data-composer-card]')
           if (card === null) return undefined
-          if (blocked && !running) card.setAttribute('data-dsh-model-guard', 'blocked')
+          if (blocked) card.setAttribute('data-dsh-model-guard', 'blocked')
           else card.removeAttribute('data-dsh-model-guard')
-          return () => { card.removeAttribute('data-dsh-model-guard') }
+          if (blocked && !running) card.setAttribute('data-dsh-model-guard-send', 'blocked')
+          else card.removeAttribute('data-dsh-model-guard-send')
+          return () => {
+            card.removeAttribute('data-dsh-model-guard')
+            card.removeAttribute('data-dsh-model-guard-send')
+          }
         }, [blocked, running, sessionId])
 
         return h(React.Fragment, null,

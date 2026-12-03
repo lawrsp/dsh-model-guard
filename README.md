@@ -5,9 +5,10 @@ English | [中文](README.zh.md)
 Chinese: **模型守卫** (`dsh-model-guard`)
 
 Sets a model whitelist for each workspace folder. When the model selected in a
-Session is not allowed in that Session's current folder, the composer locks and,
-while the Session is idle, the send button turns red. The message cannot be sent
-until another model is chosen or the rule is changed.
+Session is not allowed in that Session's current folder, the composer locks and
+the model selector turns red. While the Session is idle, the send button is red
+too. The message cannot be sent until another model is chosen or the rule is
+changed.
 
 ## Install
 
@@ -71,6 +72,7 @@ The composer guard is the user-facing rejection. The Host also installs an
 Session's directory, the step is rejected before any model request. Because DSH
 acknowledges `session/prompt` before pre-step, a direct Session API prompt can
 be acknowledged and then end as a blocked turn instead of receiving an
-immediate RPC error; it produces no model response. The red send state applies
-while the Session is idle; while a turn is running, the primary button remains
-Stop.
+immediate RPC error; it produces no model response. The model selector is tinted
+whenever a rule blocks the active model. While the Session is idle the send
+button is red too; while a turn is running, the primary button remains Stop and
+keeps its normal color.
