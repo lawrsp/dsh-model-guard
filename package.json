@@ -1,6 +1,6 @@
 {
   "name": "dsh-model-guard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Per-directory model whitelist for DeepSeek Harness, stored in the Host profile: lock the composer and turn the send button red when the selected model is not allowed in the current folder, with a Host pre-step safety net.",
   "type": "module",
   "license": "MIT",
