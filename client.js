@@ -393,8 +393,8 @@ window.__ModuleLoader__.load({
         .dsh-mg-badge-text { display: none; }
         .dsh-mg-badge { width: 24px; padding: 0; justify-content: center; }
       }
-      /* The model seat is the last child of the standard-controls cluster. */
-      [data-composer-card][data-dsh-model-guard="blocked"] > div:last-child > div:last-child > div:first-child > div:last-child > button {
+      /* The slot renderer wraps the model seat in a stable data-slot anchor. */
+      [data-composer-card][data-dsh-model-guard="blocked"] [data-slot="conversation.input.model"] button {
         background: var(--dsw-alias-state-error-primary, #d92d20) !important;
         color: var(--dsw-alias-label-on-color, #ffffff) !important;
         cursor: not-allowed !important;
