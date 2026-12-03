@@ -1,9 +1,33 @@
 {
   "name": "dsh-model-guard",
   "version": "1.0.0",
-  "private": true,
-  "type": "module",
   "description": "Per-directory model whitelist for DeepSeek Harness, stored in the Host profile: lock the composer and turn the send button red when the selected model is not allowed in the current folder, with a Host pre-step safety net.",
+  "type": "module",
+  "license": "MIT",
+  "author": "lawrsp",
+  "icon": "icon.svg",
+  "homepage": "https://github.com/lawrsp/dsh-model-guard#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lawrsp/dsh-model-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lawrsp/dsh-model-guard/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "model-guard",
+    "model-whitelist",
+    "directory"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -11,6 +35,7 @@
     "./icon": "./icon.svg"
   },
   "files": [
+    "LICENSE",
     "index.js",
     "client.js",
     "cordis.patch.yml",

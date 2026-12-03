@@ -9,6 +9,20 @@ Session is not allowed in that Session's current folder, the composer locks and,
 while the Session is idle, the send button turns red. The message cannot be sent
 until another model is chosen or the rule is changed.
 
+## Install
+
+```sh
+dsh plugin --profile web add dsh-model-guard
+```
+
+Or install the GitHub source directly:
+
+```sh
+dsh plugin --profile web add github:lawrsp/dsh-model-guard
+```
+
+In the Web UI, the same package can be installed from **Plugins → Add plugin**.
+
 ## Use
 
 1. Open **Settings** and choose **Model guard**.

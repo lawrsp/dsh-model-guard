@@ -6,6 +6,20 @@
 
 按工作区目录设定可用模型白名单。当会话当前目录不允许所选模型时，输入框会锁定；会话空闲时发送按钮变红，直到切换到允许的模型或修改规则后才能发送。
 
+## 安装
+
+```sh
+dsh plugin --profile web add dsh-model-guard
+```
+
+也可以直接从 GitHub 安装：
+
+```sh
+dsh plugin --profile web add github:lawrsp/dsh-model-guard
+```
+
+在 Web UI 中，也可以通过 **插件 → 添加插件** 安装。
+
 ## 使用
 
 1. 打开 **设置**，选择 **模型守卫**。
