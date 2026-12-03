@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Directory model guard",
+    "description": "Sets a model whitelist for each folder in the DSH profile. When the selected model is not allowed in the current folder, the composer locks and the send button turns red. Set rules in Settings > Model guard, or from a workspace's ... menu. The Host also re-checks the active model before a model request."
+  }
+}
