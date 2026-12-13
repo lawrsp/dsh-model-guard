@@ -46,6 +46,9 @@ Paths are normalized to forward slashes. A rule applies to its directory and
 all descendants; the deepest matching rule wins. A directory with no matching
 rule, whether its own or inherited from an ancestor, is unrestricted. A rule with no
 selected models blocks every model in that folder once a model is selected.
+Before a Session records its own model selection, the guard checks the
+profile's current default model, so opening a fresh Session already shows the
+blocked state when that default is not allowed.
 
 ## Model keys
 

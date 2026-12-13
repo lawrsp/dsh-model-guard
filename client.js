@@ -699,7 +699,34 @@ window.__ModuleLoader__.load({
 
       const form = ctx.configForms.get(ENTRY_ID)
       const workspaceRequest = createValueStore(null)
+      const defaultModel = createValueStore(null)
       const boundT = ctx.locale.bind(NS)
+
+      // A Session with no recorded selection still uses the profile default.
+      // Resolve that default once so the guard mirrors the Host's effective
+      // model before the Session writes its first selection.
+      let defaultModelRequest
+      let defaultModelFetchedAt = 0
+      const ensureDefaultModel = (maxAgeMs = 0) => {
+        if (defaultModelRequest !== undefined && Date.now() - defaultModelFetchedAt < maxAgeMs) {
+          return defaultModelRequest
+        }
+        defaultModelFetchedAt = Date.now()
+        const sessionRemote = ctx.remote === undefined ? undefined : ctx.remote.session
+        defaultModelRequest = Promise.resolve(
+          sessionRemote === undefined || typeof sessionRemote.modelCatalog !== 'function'
+            ? undefined
+            : sessionRemote.modelCatalog(),
+        ).then((result) => {
+          if (result !== undefined && result.ok && result.value !== undefined) {
+            defaultModel.set(result.value.default ?? null)
+          }
+          return undefined
+        }).catch(() => undefined)
+        return defaultModelRequest
+      }
+      void ensureDefaultModel(Number.POSITIVE_INFINITY)
+
       /**
        * Composer seat: reads the current Session's folder and model, raises or
        * clears the composer block, and marks the card for the red send style.
@@ -711,11 +738,14 @@ window.__ModuleLoader__.load({
         const sessionId = props.sessionId
         const { rules } = useRules(form)
         const cwd = props.useSessions((state) => state.byId[sessionId]?.cwd ?? '')
-        const selection = props.useProjection(
+        const recorded = props.useProjection(
           'modelSelection',
           (value) => value?.next ?? value?.lastUsed ?? null,
         )
+        const defaultSelection = useStoreSnapshot(defaultModel)
+        const selection = recorded ?? defaultSelection
         const running = props.useSession((state) => state.running) ?? false
+        React.useEffect(() => { void ensureDefaultModel(5000) }, [sessionId])
         const rule = findRule(rules, cwd)
         const known = selection !== null && selection !== undefined
         const blocked = rule !== undefined && known && !isAllowed(rule, selection)
