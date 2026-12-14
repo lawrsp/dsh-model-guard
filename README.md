@@ -8,7 +8,9 @@ Sets a model whitelist for each workspace folder. When the model selected in a
 Session is not allowed in that Session's current folder, the composer locks and
 the model selector turns red. While the Session is idle, the send button is red
 too. The message cannot be sent until another model is chosen or the rule is
-changed.
+changed. Requires DSH **0.2.3-alpha.3** or newer, which provides the
+`models` Remote namespace used by the Settings page and the default-model
+fallback.
 
 ## Install
 

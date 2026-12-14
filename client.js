@@ -572,19 +572,19 @@ window.__ModuleLoader__.load({
 
     /**
      * Load the Host model catalog for an editor.
-     * @param {{ session?: { modelCatalog?: () => Promise<object> } } | undefined} remote - client remote service.
+     * @param {{ models?: { catalog?: () => Promise<object> } } | undefined} remote - client remote service.
      * @returns {{ status: string, catalog?: object, message?: string }} catalog state.
      */
     function useModelCatalog(remote) {
       const [catalog, setCatalog] = React.useState({ status: 'loading' })
       React.useEffect(() => {
         let live = true
-        const sessionRemote = remote === undefined ? undefined : remote.session
-        if (sessionRemote === undefined || typeof sessionRemote.modelCatalog !== 'function') {
-          setCatalog({ status: 'error', message: 'remote.session.modelCatalog is unavailable' })
+        const modelsRemote = remote === undefined ? undefined : remote.models
+        if (modelsRemote === undefined || typeof modelsRemote.catalog !== 'function') {
+          setCatalog({ status: 'error', message: 'remote.models.catalog is unavailable' })
           return () => { live = false }
         }
-        sessionRemote.modelCatalog().then((result) => {
+        modelsRemote.catalog().then((result) => {
           if (!live) return
           if (result !== undefined && result.ok) setCatalog({ status: 'ready', catalog: result.value })
           else setCatalog({ status: 'error', message: result?.error?.message ?? 'unknown error' })
@@ -712,11 +712,11 @@ window.__ModuleLoader__.load({
           return defaultModelRequest
         }
         defaultModelFetchedAt = Date.now()
-        const sessionRemote = ctx.remote === undefined ? undefined : ctx.remote.session
+        const modelsRemote = ctx.remote === undefined ? undefined : ctx.remote.models
         defaultModelRequest = Promise.resolve(
-          sessionRemote === undefined || typeof sessionRemote.modelCatalog !== 'function'
+          modelsRemote === undefined || typeof modelsRemote.catalog !== 'function'
             ? undefined
-            : sessionRemote.modelCatalog(),
+            : modelsRemote.catalog(),
         ).then((result) => {
           if (result !== undefined && result.ok && result.value !== undefined) {
             defaultModel.set(result.value.default ?? null)
@@ -1370,7 +1370,7 @@ window.__ModuleLoader__.load({
 
     return {
       /** Services the guard and its Settings page read. */
-      inject: ['slots', 'sessions', 'locale', 'conversation', 'configForms', 'remote', 'remote.session'],
+      inject: ['slots', 'sessions', 'locale', 'conversation', 'configForms', 'remote', 'remote.models'],
       apply,
     }
   },
