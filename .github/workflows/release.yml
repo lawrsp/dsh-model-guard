@@ -75,5 +75,8 @@ jobs:
           node --check client.js
           npm pack --dry-run
 
-      - name: Publish with provenance
-        run: npm publish --access public --provenance
+      # Trusted publishing attaches provenance automatically. Passing
+      # --provenance here can create a second transparency-log entry and fail
+      # with TLOG_CREATE_ENTRY_ERROR.
+      - name: Publish
+        run: npm publish --access public
